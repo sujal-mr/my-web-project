@@ -1,4 +1,4 @@
-name: Deploy My Site
+name: Deploy Website
 
 on:
   push:
@@ -13,13 +13,13 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout Code
         uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-      - name: Upload artifact
+
+      - name: Upload to Cloud
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
